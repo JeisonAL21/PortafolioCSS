@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+/* Se importa la fuente de google fonts */
+/* ATAJO CONTROL + D, PARA QUE TE DIGA DONDE SE ENCUENTRA TODO LO SELECCIONADO REPETIDO EN EL PROYECTO */
+:root{
+    --color-primario: #000000;
+    --color-secundario: #F6F6F6;
+    --color-terciario: #22D4FD;
+    --fuente-montserrat: "Montserrat", sans-serif;
+    --fuente-krona: "Krona One", sans-serif;
+    --color-hover: #272727;
+}
+
+*{
+    padding: 0;
+    margin: 0;
+}
+
+body{                               /* es el padre de los elementos */
+    background-color: var(--color-primario); 
+    color:var(--color-secundario); /* Es el color de todas las letras que van dentro del body */
+    /*height: 130vh;   100% de altura para el body, "vh" v viene de viewport y h de la alruta */
+    box-sizing: border-box;    /* border box es para que la cajita de los hijos no salgan de los padres */
+}
+
+.header{
+    padding: 2% 0% 0% 15%;
+}
+
+.header__menu{
+    display: flex;
+    gap:80px;
+}
+
+.header__menu__link{
+    font-family: var(--fuente-montserrat);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--color-terciario);
+    text-decoration: none;
+}
+
+
+
+.presentacion{
+    display:flex;   /* Es para alinear todos los elementos que se encuentran dentro de presentación en líneas */
+    align-items: center;  /* Alinea los elementos al centro, pero conforme al elemento más grande, en este caso la imagen, PERO VERTICALMENTE */
+    padding: 3% 15% 10% 15%;  /*El primer dato es el vertical, luego el horizontal */
+    /* padding: 10% 15%; */
+    justify-content: space-between;   /* Deja un espacio en medio de los elementos, PERO HORIZONTALMENTE */
+    gap: 82px;
+}
+.presentacion__contenido{
+    width: 50%;
+    display:flex;
+    flex-direction: column;
+    gap:40px;  /*gap de 40px para que ponga un espacio entre los elementos*/
+}
+
+.presentacion__contenido_titulo{
+    font-size: 2.25rem;
+    font-family: var(--fuente-krona);
+}
+
+.titulo-destacar{    /* Para que lea las clases, se coloca el punto al inicio */
+    color: var(--color-terciario);
+}
+
+.presentacion__contenido_texto{
+    font-size:1.5rem;
+    font-family: var(--fuente-montserrat);
+}
+
+.presentacion__enlaces__subtitulo{
+    font-family: var(--fuente-krona);
+    font-size:1.5rem;
+    font-weight: 400;
+}
+
+
+.presentacion__enlaces{
+    display:flex;
+    justify-content: space-between;
+    flex-direction: column;
+    align-items: center;   /*Como estamos trabajando en columnas, esto lo centrara horizontalmente*/
+    gap:32px;
+}
+
+.presentacion__enlaces__link{
+    width: 50%;
+    text-align: center;
+    padding: 21.5px 0; /* Ponerle padding de 21.5 verticalmente y 0 horizontalmente */
+    border-radius: 8px; /*Para redondear los botones*/
+    font-family: var(--fuente-montserrat);
+    font-size: 1.5rem;
+    font-weight: 600;
+    text-decoration: none; /* Para quitarle la decoración (el subrayado)*/
+    color: var(--color-secundario);
+    border: 2px solid var(--color-terciario);  /*El primero es el grosor del borde, el segundo es el tipo de borde, el tercero es el color del borde*/
+    display:flex;
+    justify-content: center;  /*Justifycontent porque estamos trabajando en eje horizantal de columnas*/
+    gap:10px;    /*El gap para separar 10pixeles el icono del nombre*/
+
+}
+
+.presentacion__enlaces__link:hover{   /*Hover para que cuando yo coloque el cursor sobre los botones, se cambien su color*/
+    background-color: var(--color-hover);
+}
+
+.presentacion__imagen{
+    width:50%;
+}
+
+.footer{
+    background-color: var(--color-terciario);
+    padding: 24px;
+    text-align: center;
+    color: var(--color-primario);
+    font-family: var(--fuente-montserrat);
+    font-size: 1.5rem;
+    font-weight: regular;
+}
+
+@media (max-width: 1200px ){ /*Cuando llegue a bajar la pantalla a menos de 1200*/
+    .presentacion{
+        flex-direction: column-reverse;
+        padding:10%;
+    }
+
+    .header{
+        padding: 10% 10% 10% 10%;
+    }
+
+    .header__menu{
+        justify-content: center;
+    }
+    .presentacion__contenido{
+        width:auto;   /* width auto siempre se adapta al elemento padre, el width 100% va a ser siempre 100% */
+    }
+
+}
